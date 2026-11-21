@@ -13,3 +13,10 @@ omarchy-menu-images \
   "$HOME/.local/state/omarchy/current/theme/backgrounds" \
   "$HOME/.config/omarchy/backgrounds/$theme_name" \
   "$HOME/Pictures/wallpapers"
+status=$?
+
+if (( status == 3 )); then
+  omarchy-notification-send "$(omarchy-i18n theme.noBackground)" -t 2000
+fi
+
+exit "$status"
