@@ -111,8 +111,8 @@ Replaced upstream defaults (each preceded by `hl.unbind`):
 | `SUPER + SHIFT + F` | File manager | Full screen |
 | `SUPER + ALT + SHIFT + F` | File manager (cwd), Folio | File manager (cwd), Nautilus via the `~/.local/bin` shadow |
 | `SUPER + SHIFT + B` | Browser | Browser (private) |
-| `SUPER + SHIFT + A` | ChatGPT | Grok |
-| `SUPER + SHIFT + X` | X | X Post |
+| `SUPER + SHIFT + A` | AI | Grok |
+| `SUPER + SHIFT + X` | X (Weibo in China) | X Post |
 | `SUPER + SHIFT + TAB` | Previous workspace | Last used workspace on this monitor (press again to flip back) |
 
 Unbound with no replacement: `SUPER + C`, `SUPER + X`.
@@ -178,6 +178,7 @@ Resolved:
 | 2026-11-15 | `74de10479` | 22 commits merged, 0 conflicts, 0 files touched under `dotfiles/`. Reconciliation: no action — post-merge `keybinds`/`drift` clean. Upstream removed Slack theme sync and added launcher/dock entries; new migrations are aarch64 hardware fixes that no-op here. None touch Nautilus, Yaru or `omarchy-launch-files(-cwd)`, so the new shadows and the `20-yaru-icons` hook are unaffected. Installed `omarchy-dev` at `60cb9bf` — runtime is 20 commits behind until the package updates. |
 | 2026-11-16 | `c2e2dd9ad` | 45 commits merged, 0 conflicts, 0 files touched under `dotfiles/`. Reconciliation: no binding collisions or functional drift in 9 shadows. New `config/hypr/input.lua` examples are comments only and intentionally omitted from the personal override. ChromeOS lid bindings flow through. Independent app icon sets leave the GTK Yaru hook compatible (`omarchy-theme-set-gnome` unchanged). On the next package update, migration `1794775358` selects Folio for portal Open/Save dialogs (separate from the retained Nautilus launchers), and `1794774234` replaces imv/mpv-mpris with Omaview while keeping mpv; none remove Nautilus or Yaru. Installed `omarchy-dev` at `74de104` — runtime is 45 commits behind. Backup: `pre-merge-20261116-123132`. |
 | 2026-11-21 | `aec8a8c4b` | 218 commits merged without conflicts or upstream changes under `dotfiles/`. Ported the empty-picker notification and exit status to the wallpaper switcher override, which still includes personal wallpapers. The new Local Models and silent screen recording hotkeys do not collide with fork bindings. Backup is `pre-merge-20261121-212344`. |
+| 2026-11-23 | `8203f68d6` | Merged 84 commits without conflicts or upstream changes under `dotfiles/`. The regional AI and X/Weibo defaults are covered by the existing unbinds, preserving Grok and X Post. The Quake console now uses the physical key above Tab, with no fork overlap. The wallpaper, Nautilus, Yaru and GTK file chooser overrides need no changes. Installed `omarchy-dev` at `2d55097` is 87 commits behind. Backup is `pre-merge-20261123-113317`. |
 
 ## Sync state
 
