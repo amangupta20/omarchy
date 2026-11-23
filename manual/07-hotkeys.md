@@ -61,8 +61,8 @@ If a default doesn't suit you (say you want `Super + Shift + S` for screenshots 
 | `Super + Shift + Alt + 1…9/0` | Move window to workspace on the focused monitor without following |
 | `Super + S` | Toggle full scratchpad |
 | `Super + Alt + S` | Move window to full scratchpad |
-| `Super + Grave` | Toggle Quake console |
-| `Super + Shift + Grave` | Move window to Quake console |
+| `Super + the key above Tab` (grave on US layouts) | Toggle Quake console |
+| `Super + Shift + the key above Tab` (grave on US layouts) | Move window to Quake console |
 | `Super + Shift + Ctrl + Arrows` | Move window to the monitor in that direction |
 | `Super + Shift + Alt + Arrows` | Move workspace to the monitor in that direction |
 | `Super + Arrow`  | Move focus to window in direction of arrow, crossing to the monitor on that side at the screen's edge |
@@ -121,7 +121,7 @@ Resize shortcuts use physical keys `code:20` and `code:21` (XKB `<AE11>` and `<A
 | `Super + Ctrl + H` | Hardware menu |
 | `Super + Ctrl + E` | Emoji picker |
 | `Super + Ctrl + .` | Transcode media |
-| `Super + Shift + Ctrl + A` | Pick an AI agent |
+| `Super + Shift + Ctrl + A` | Start your default agent |
 | `Power` key | System menu |
 | `Super + Shift + Copilot` key | Omarchy menu |
 
@@ -164,7 +164,7 @@ Resize shortcuts use physical keys `code:20` and `code:21` (XKB `<AE11>` and `<A
 | `Super + Shift + C`           | Calendar ([HEY](https://hey.com/))  |
 | `Super + Shift + E`           | Email ([HEY](https://hey.com/))  |
 | `Super + Shift + Alt + E`           | New email ([HEY](https://hey.com/))  |
-| `Super + Shift + A`           | AI (ChatGPT)  |
+| `Super + Shift + A`           | Your default agent, or ChatGPT until you choose one |
 | `Super + Shift + Alt + A`           | AI (Grok)  |
 | `Super + Shift + G`           | Messenger (Signal)  |
 | `Super + Shift + P`           | Google Photos  |
