@@ -34,6 +34,12 @@ o.bind("SUPER + W", "Wallpaper selector", os.getenv("HOME") .. "/.config/hypr/Us
 o.bind("SUPER + SHIFT + W", "Wallpaper effects", os.getenv("HOME") .. "/.config/hypr/UserScripts/WallpaperEffects.sh")
 
 -- Applications
+-- Keep the app launcher and Omarchy menu on their original shortcuts.
+hl.unbind("SUPER + SPACE")
+o.bind("SUPER + SPACE", "Launch apps", "omarchy-shell omarchy.dock apps")
+hl.unbind("SUPER + ALT + SPACE")
+o.bind("SUPER + ALT + SPACE", "Omarchy menu", { menu = "root" })
+
 -- File manager on SUPER + F, Fullscreen on SUPER + SHIFT + F
 o.bind("SUPER + F", "File manager", os.getenv("HOME") .. "/.local/bin/omarchy-launch-files")
 hl.unbind("SUPER + ALT + SHIFT + F")

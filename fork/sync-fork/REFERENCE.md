@@ -103,6 +103,8 @@ Replaced upstream defaults (each preceded by `hl.unbind`):
 
 | Key | Upstream | Fork |
 | --- | --- | --- |
+| `SUPER + SPACE` | Omarchy menu | App launcher. Restores the original launcher shortcut. |
+| `SUPER + ALT + SPACE` | App launcher | Omarchy menu. Restores the original menu shortcut. |
 | `SUPER + Q` | Close window | Close active window |
 | `SUPER + A` | Select all | Workspace overview (`quickshell:overviewToggle`) |
 | `SUPER + W` | Close window | Wallpaper selector (`UserScripts/WallpaperSelect.sh`) |
