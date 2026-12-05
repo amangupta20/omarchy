@@ -1,0 +1,10 @@
+[Unit]
+Description=Unlock the default GNOME keyring from its password file
+Before=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/keyring-autounlock
+
+[Install]
+WantedBy=graphical-session-pre.target

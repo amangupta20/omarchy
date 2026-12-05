@@ -1,0 +1,60 @@
+#!/usr/bin/python3
+# Unlock the default GNOME keyring at login with a password kept in a file.
+#
+# Why: a passwordless keyring is saved as plain text, and gnome-keyring 51.1
+# writes secrets containing newlines (ProtonVPN's session JSON) into that file
+# unescaped, so the daemon cannot read it back after a restart and apps prompt
+# to "create a new keyring". A keyring with a password is saved encrypted and
+# round-trips any secret. The disk is LUKS-encrypted, so a password file only
+# the user can read is no weaker than the plain-text keyring it replaces.
+#
+#   keyring-autounlock          unlock the default keyring (run at login)
+#   keyring-autounlock --setup  give the passwordless default keyring a random
+#                               password and write it to the password file
+
+import os
+import secrets
+import sys
+
+import gi
+
+gi.require_version("Gio", "2.0")
+from gi.repository import Gio, GLib
+
+PASSWORD_FILE = os.path.expanduser("~/.local/share/keyrings/.autounlock")
+SERVICE = "org.freedesktop.secrets"
+ROOT = "/org/freedesktop/secrets"
+SECRET_IFACE = "org.freedesktop.Secret.Service"
+INTERNAL_IFACE = "org.gnome.keyring.InternalUnsupportedGuiltRiddenInterface"
+
+bus = Gio.bus_get_sync(Gio.BusType.SESSION)
+
+
+def call(iface, method, args, reply):
+  return bus.call_sync(SERVICE, ROOT, iface, method, args, GLib.VariantType(reply), Gio.DBusCallFlags.NONE, -1, None).unpack()
+
+
+def secret(session, value):
+  return (session, b"", value.encode(), "text/plain")
+
+
+session = call(SECRET_IFACE, "OpenSession", GLib.Variant("(sv)", ("plain", GLib.Variant("s", ""))), "(vo)")[1]
+collection = call(SECRET_IFACE, "ReadAlias", GLib.Variant("(s)", ("default",)), "(o)")[0]
+if collection == "/":
+  sys.exit("keyring-autounlock: no default keyring")
+
+if sys.argv[1:] == ["--setup"]:
+  if os.path.exists(PASSWORD_FILE):
+    sys.exit(f"keyring-autounlock: {PASSWORD_FILE} already exists")
+  password = secrets.token_urlsafe(32)
+  call(INTERNAL_IFACE, "ChangeWithMasterPassword",
+       GLib.Variant("(o(oayays)(oayays))", (collection, secret(session, ""), secret(session, password))), "()")
+  fd = os.open(PASSWORD_FILE, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+  with os.fdopen(fd, "w") as f:
+    f.write(password)
+  print(f"keyring-autounlock: {collection} now has a password, stored in {PASSWORD_FILE}")
+else:
+  with open(PASSWORD_FILE) as f:
+    password = f.read()
+  call(INTERNAL_IFACE, "UnlockWithMasterPassword",
+       GLib.Variant("(o(oayays))", (collection, secret(session, password))), "()")
